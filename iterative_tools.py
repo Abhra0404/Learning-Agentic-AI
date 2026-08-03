@@ -3,6 +3,7 @@ from typing import TypedDict, Annotated
 from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
+from langchain_mistralai import ChatMistralAI
 from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
 from dotenv import load_dotenv
@@ -20,7 +21,7 @@ tools = [search_tool]
 #llms 
 
 #writer
-writer_llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.7)
+writer_llm = ChatMistralAI(model="mistral-small-2506", temperature=0.7)
 writer_llm_with_tools = writer_llm.bind_tools(tools)
 
 #reviewer
